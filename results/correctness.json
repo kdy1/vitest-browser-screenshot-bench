@@ -1,0 +1,215 @@
+{
+ "compression": "fast",
+ "passed": 38,
+ "failed": 0,
+ "checks": [
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "match-bytes: 66 assertions, the same status in both projects"
+  },
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "match-bytes: 66/66 passed"
+  },
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "match-pixels: 66 assertions, the same status in both projects"
+  },
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "match-pixels: 66/66 passed"
+  },
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "mismatch: 66 assertions, the same status in both projects"
+  },
+  {
+   "section": "1. Assertion results",
+   "ok": true,
+   "message": "mismatch: 66/66 passed (each test caught the expected mismatch)"
+  },
+  {
+   "section": "2. Mismatch scenario",
+   "ok": true,
+   "message": "66 and 66 recorded mismatches"
+  },
+  {
+   "section": "2. Mismatch scenario",
+   "ok": true,
+   "message": "the same mismatched pixel count and ratio for every assertion"
+  },
+  {
+   "section": "2. Mismatch scenario",
+   "ok": true,
+   "message": "the counts equal @blazediff/core 1.10.0 on the reference and actual files (5852979 pixels in total)"
+  },
+  {
+   "section": "2. Mismatch scenario",
+   "ok": true,
+   "message": "the actual screenshots are byte-identical (both are the Chromium PNG)"
+  },
+  {
+   "section": "2. Mismatch scenario",
+   "ok": true,
+   "message": "66 diff images, pixel-identical (decoded with pngjs)"
+  },
+  {
+   "section": "3. Decode",
+   "ok": true,
+   "message": "462/462 files: the same RGBA bytes and metadata from both codecs (color type/bit depth: 2/8, 6/8)"
+  },
+  {
+   "section": "3. Decode",
+   "ok": true,
+   "message": "462/462 files: the anyformat data equals the PNG.sync.read data"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"threshold\":0}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"threshold\":0.05}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"threshold\":0.3}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"includeAA\":true}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"diffMask\":true}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"diffColorAlt\":[0,255,0]}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"alpha\":0.5,\"aaColor\":[0,0,255],\"diffColor\":[255,0,255]}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"allowedMismatchedPixels\":100}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"allowedMismatchedPixelRatio\":0.07}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "options {\"allowedMismatchedPixels\":1000000000,\"allowedMismatchedPixelRatio\":0.5}: 48/48 results identical (pass, message, diff bytes)"
+  },
+  {
+   "section": "4. Comparator",
+   "ok": true,
+   "message": "a size mismatch gives the same result"
+  },
+  {
+   "section": "5. Encode",
+   "ok": true,
+   "message": "66 diff images: the encoded files of both codecs decode to the input pixels"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "stock (control): loads @blazediff/core and pngjs, and no anyformat addon"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "anyformat: no pngjs or @blazediff/core module loaded (180 modules traced)"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "anyformat: loads the native addon anyformat-image.linux-x64-gnu.node"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "anyformat: loads the patched @vitest/browser"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "anyformat: pngjs and @blazediff/core are not installed"
+  },
+  {
+   "section": "6. Modules",
+   "ok": true,
+   "message": "anyformat: the patched dist/index.js imports @swc/anyformat-image and not pngjs or @blazediff/core"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "stock match-bytes: 66/66 references byte-equal to the first screenshot (expected 66)"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "stock match-pixels: 0/66 references byte-equal to the first screenshot (expected 0)"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "stock mismatch: 0/66 references byte-equal to the first screenshot (expected 0)"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "anyformat match-bytes: 66/66 references byte-equal to the first screenshot (expected 66)"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "anyformat match-pixels: 0/66 references byte-equal to the first screenshot (expected 0)"
+  },
+  {
+   "section": "7. Reference fast path",
+   "ok": true,
+   "message": "anyformat mismatch: 0/66 references byte-equal to the first screenshot (expected 0)"
+  }
+ ],
+ "notes": [
+  {
+   "section": "2. Mismatch scenario",
+   "message": "diff image files that Vitest wrote: stock (pngjs) 18581582 bytes, anyformat 13818864 bytes (74.4%)"
+  },
+  {
+   "section": "5. Encode",
+   "message": "encoded diff images: pngjs 18581582 bytes, anyformat fast 13818864 bytes (74.4%)"
+  }
+ ],
+ "diffFileBytes": {
+  "stock": 18581582,
+  "anyformat": 13818864
+ },
+ "encodedDiffBytes": {
+  "stock": 18581582,
+  "anyformat": 13818864
+ }
+}

@@ -1,0 +1,37 @@
+# @vitest/browser 5.1.2 with a prototype patch: the PNG codec and the
+# comparator call @swc/anyformat-image. Nothing else changes.
+packages: []
+
+# The patched code imports @swc/anyformat-image, so add it as a dependency
+# of @vitest/browser.
+packageExtensions:
+  '@vitest/browser@5.1.2':
+    dependencies:
+      '@swc/anyformat-image': '0.2.0'
+
+# The patched code does not import pngjs or @blazediff/core, so do not
+# install them.
+overrides:
+  '@vitest/browser>pngjs': '-'
+  '@vitest/browser>@blazediff/core': '-'
+
+patchedDependencies:
+  '@vitest/browser@5.1.2': patches/@vitest__browser@5.1.2.patch
+
+minimumReleaseAgeExclude:
+  - '@swc/anyformat-image-android-arm-eabi@0.2.0'
+  - '@swc/anyformat-image-android-arm64@0.2.0'
+  - '@swc/anyformat-image-darwin-arm64@0.2.0'
+  - '@swc/anyformat-image-darwin-x64@0.2.0'
+  - '@swc/anyformat-image-freebsd-x64@0.2.0'
+  - '@swc/anyformat-image-linux-arm-gnueabihf@0.2.0'
+  - '@swc/anyformat-image-linux-arm64-gnu@0.2.0'
+  - '@swc/anyformat-image-linux-arm64-musl@0.2.0'
+  - '@swc/anyformat-image-linux-x64-gnu@0.2.0'
+  - '@swc/anyformat-image-linux-x64-musl@0.2.0'
+  - '@swc/anyformat-image-wasm32-wasi@0.2.0'
+  - '@swc/anyformat-image-win32-arm64-msvc@0.2.0'
+  - '@swc/anyformat-image-win32-ia32-msvc@0.2.0'
+  - '@swc/anyformat-image-win32-x64-msvc@0.2.0'
+  - '@swc/anyformat-image@0.2.0'
+  - '@swc/anyformat-utils@0.2.0'

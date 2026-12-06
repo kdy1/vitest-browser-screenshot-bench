@@ -1,0 +1,8 @@
+node_modules/
+# Made by `pnpm run setup` and `pnpm run fixtures`.
+stock/tests/
+anyformat/tests/
+fixtures/
+# Output of the Vitest runs and of the micro benchmark loader.
+out/
+.gen/

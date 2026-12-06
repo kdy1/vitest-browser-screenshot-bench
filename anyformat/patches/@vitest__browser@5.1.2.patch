@@ -1,0 +1,120 @@
+diff --git a/dist/index.js b/dist/index.js
+index 9bf09b8..a8c2c77 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -15,8 +15,7 @@ import { parseErrorStacktrace, parseStacktrace } from '@vitest/utils/source-map'
+ import { extractSourcemapFromFile } from '@vitest/utils/source-map/node';
+ import { resolve as resolve$1, basename as basename$1, dirname as dirname$1 } from 'node:path';
+ import { platform } from 'node:os';
+-import { PNG } from 'pngjs';
+-import { diff } from '@blazediff/core';
++import { compareImagesSync, decodeSync, encodeSync } from '@swc/anyformat-image';
+ import { WebSocketServer } from 'ws';
+ 
+ const _DRIVE_LETTER_START_RE = /^[A-Za-z]:\//;
+@@ -1578,31 +1577,61 @@ function returnResult(options, path, buffer) {
+ 	return path;
+ }
+ 
++// The PNG codec uses @swc/anyformat-image instead of pngjs. decode returns
++// the metadata fields of pngjs, computed from the PNG header.
++const pngColorTypes = {
++	"gray": 0,
++	"rgb": 2,
++	"indexed": 3,
++	"gray-alpha": 4,
++	"rgba": 6
++};
++const pngSamplesPerPixel = {
++	0: 1,
++	2: 3,
++	3: 1,
++	4: 2,
++	6: 4
++};
++// pngjs reads only PNG files and does not apply an EXIF orientation.
++const decodeOptions = {
++	formats: ["png"],
++	orientation: "ignore"
++};
++// pngjs writes 8-bit RGBA with an adaptive filter and zlib level 9 (Z_RLE).
++// "fast" is zlib level 3 with an adaptive filter. Set
++// VITEST_ANYFORMAT_PNG_COMPRESSION to none, fastest, fast, balanced, or high
++// to choose another level.
++const encodeOptions = {
++	format: "png",
++	colorType: "rgba",
++	compression: process.env.VITEST_ANYFORMAT_PNG_COMPRESSION || "fast"
++};
+ const codec = {
+ 	decode: (buffer, options) => {
+-		const { data, alpha, bpp, color, colorType, depth, height, interlace, palette, width } = PNG.sync.read(Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer), options);
++		const { data, height, info, width } = decodeSync(buffer instanceof Uint8Array ? buffer : Buffer.from(buffer), decodeOptions);
++		const colorType = pngColorTypes[info.colorType];
+ 		return {
+ 			metadata: {
+-				alpha,
+-				bpp,
+-				color,
++				alpha: (colorType & 4) !== 0,
++				bpp: pngSamplesPerPixel[colorType],
++				color: (colorType & 2) !== 0,
+ 				colorType,
+-				depth,
++				depth: info.bitDepth,
+ 				height,
+-				interlace,
+-				palette,
++				interlace: info.interlaced,
++				palette: (colorType & 1) !== 0,
+ 				width
+ 			},
+ 			data
+ 		};
+ 	},
+ 	encode: ({ data, metadata: { height, width } }, options) => {
+-		const png = new PNG({
++		return encodeSync({
++			width,
+ 			height,
+-			width
+-		});
+-		png.data = Buffer.isBuffer(data) ? data : Buffer.from(data);
+-		return PNG.sync.write(png, options);
++			data
++		}, encodeOptions);
+ 	}
+ };
+ 
+@@ -1644,8 +1673,29 @@ const pixelmatch = (reference, actual, { createDiff, ...options }) => {
+ 		...defaultOptions$1,
+ 		...options
+ 	};
+-	const diffBuffer = createDiff ? new Uint8Array(reference.data.length) : undefined;
+-	const mismatchedPixels = diff(reference.data, actual.data, diffBuffer, reference.metadata.width, reference.metadata.height, optionsWithDefaults);
++	const { width, height } = reference.metadata;
++	// @blazediff/core 1.10.0 gives the results of pixelmatch 7: the YIQ
++	// metric and the checkerboard background for semi-transparent pixels.
++	const { diffPixels: mismatchedPixels, diffImage } = compareImagesSync({
++		width,
++		height,
++		data: reference.data
++	}, {
++		width,
++		height,
++		data: actual.data
++	}, {
++		algorithm: "pixelmatch7",
++		threshold: optionsWithDefaults.threshold,
++		includeAA: optionsWithDefaults.includeAA,
++		alpha: optionsWithDefaults.alpha,
++		aaColor: optionsWithDefaults.aaColor,
++		diffColor: optionsWithDefaults.diffColor,
++		diffColorAlt: optionsWithDefaults.diffColorAlt,
++		diffMask: optionsWithDefaults.diffMask,
++		diff: createDiff ? "raw" : null
++	});
++	const diffBuffer = diffImage === null ? undefined : diffImage.data;
+ 	const imageArea = reference.metadata.width * reference.metadata.height;
+ 	let allowedMismatchedPixels = Math.min(optionsWithDefaults.allowedMismatchedPixels ?? Number.POSITIVE_INFINITY, (optionsWithDefaults.allowedMismatchedPixelRatio ?? Number.POSITIVE_INFINITY) * imageArea);
+ 	if (allowedMismatchedPixels === Number.POSITIVE_INFINITY) {

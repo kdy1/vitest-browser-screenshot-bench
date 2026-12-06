@@ -1,0 +1,6 @@
+{"series":"correctness","date":"2026-12-05T13:58:09.424Z","loadavg":[1.33,1.1,1.14],"waitedSeconds":0,"loadAboveLimit":false,"cpuIdlePercent":99.7,"busiestProcessCpuPercent":4,"source":"top (last second)"}
+{"series":"parity","date":"2026-12-05T14:07:39.581Z","loadavg":[1.76,2.03,1.64],"waitedSeconds":30,"loadAboveLimit":false,"cpuIdlePercent":96.8,"busiestProcessCpuPercent":34.7,"source":"top (last second)"}
+{"series":"micro","date":"2026-12-05T14:19:00.377Z","loadavg":[1.77,2.56,2.01],"waitedSeconds":70,"loadAboveLimit":false,"cpuIdlePercent":99.8,"busiestProcessCpuPercent":2,"source":"top (last second)"}
+{"series":"e2e-default","date":"2026-12-05T14:36:01.629Z","loadavg":[1.68,1.37,1.51],"waitedSeconds":0,"loadAboveLimit":false,"cpuIdlePercent":99.7,"busiestProcessCpuPercent":3,"source":"top (last second)"}
+{"series":"e2e-encode","date":"2026-12-05T15:16:04.191Z","loadavg":[1.97,5.71,5.47],"waitedSeconds":90,"loadAboveLimit":false,"cpuIdlePercent":99.8,"busiestProcessCpuPercent":3,"source":"top (last second)"}
+{"series":"e2e-nfp","date":"2026-12-05T16:06:52.616Z","loadavg":[1.17,1.24,1.44],"waitedSeconds":0,"loadAboveLimit":false,"cpuIdlePercent":99.8,"busiestProcessCpuPercent":3,"source":"top (last second)"}

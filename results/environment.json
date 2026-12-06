@@ -1,0 +1,19 @@
+{
+ "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700F",
+ "physicalCores": 16,
+ "logicalCpus": 24,
+ "memoryGiB": 63,
+ "cpuGovernor": "powersave",
+ "os": "Ubuntu 24.04.5 LTS",
+ "kernel": "Linux 7.0.0-44-generic",
+ "arch": "x64",
+ "node": "v24.22.1",
+ "pnpm": "12.18.0",
+ "playwright": "1.65.2",
+ "chromium": "159.0.8154.6",
+ "vitest": "5.1.2",
+ "vitestBrowser": "5.1.2",
+ "pngjs": "7.0.0",
+ "blazediffCore": "1.10.0",
+ "anyformatImage": "0.2.0"
+}

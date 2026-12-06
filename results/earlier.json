@@ -1,0 +1,154 @@
+{
+ "description": "An earlier run of the same suite on the same machine, before this repository existed. @swc/anyformat-image was a local release build (commit 115f891, before 0.2.0), the patch encoded with compression \"balanced\", and the stock project was called \"baseline\". The fixtures were made the same way. 2 warm-up and 10 measured runs, interleaved.",
+ "date": "2026-12-05",
+ "anyformat": "local release build at commit 115f891",
+ "compression": "balanced",
+ "e2eDefault": [
+  {
+   "id": "A1-stock",
+   "mean": 6.92,
+   "median": 6.917,
+   "stddev": 0.131,
+   "min": 6.702,
+   "max": 7.156
+  },
+  {
+   "id": "A1-anyformat",
+   "mean": 6.943,
+   "median": 6.966,
+   "stddev": 0.12,
+   "min": 6.743,
+   "max": 7.108
+  },
+  {
+   "id": "A2-stock",
+   "mean": 9.978,
+   "median": 9.981,
+   "stddev": 0.125,
+   "min": 9.746,
+   "max": 10.181
+  },
+  {
+   "id": "A2-anyformat",
+   "mean": 7.501,
+   "median": 7.506,
+   "stddev": 0.08,
+   "min": 7.363,
+   "max": 7.601
+  },
+  {
+   "id": "A2-anyformat-1thread",
+   "mean": 7.483,
+   "median": 7.497,
+   "stddev": 0.118,
+   "min": 7.259,
+   "max": 7.627
+  },
+  {
+   "id": "B-stock",
+   "mean": 23.528,
+   "median": 23.522,
+   "stddev": 0.2,
+   "min": 23.18,
+   "max": 23.882
+  },
+  {
+   "id": "B-anyformat",
+   "mean": 16.256,
+   "median": 16.191,
+   "stddev": 0.174,
+   "min": 16.054,
+   "max": 16.568
+  },
+  {
+   "id": "B-anyformat-1thread",
+   "mean": 17.269,
+   "median": 17.244,
+   "stddev": 0.185,
+   "min": 16.956,
+   "max": 17.548
+  }
+ ],
+ "microMedians": {
+  "stock-component": {
+   "decode": 8.421,
+   "compare": 0.019,
+   "compare-diff": 1.648,
+   "encode": 5.303,
+   "vitest-match": 5.177,
+   "vitest-mismatch": 15.351
+  },
+  "stock-viewport": {
+   "decode": 47.883,
+   "compare": 0.22,
+   "compare-diff": 8.705,
+   "encode": 40.625,
+   "vitest-match": 29.898,
+   "vitest-mismatch": 100.235
+  },
+  "stock-full-page": {
+   "decode": 264.382,
+   "compare": 1.278,
+   "compare-diff": 53.976,
+   "encode": 228.828,
+   "vitest-match": 168.94,
+   "vitest-mismatch": 574.253
+  },
+  "anyformat-component": {
+   "decode": 2.074,
+   "compare": 0.032,
+   "compare-diff": 1.566,
+   "encode": 2.407,
+   "vitest-match": 1.34,
+   "vitest-mismatch": 7.561
+  },
+  "anyformat-viewport": {
+   "decode": 9.336,
+   "compare": 0.136,
+   "compare-diff": 2.371,
+   "encode": 17.713,
+   "vitest-match": 6.114,
+   "vitest-mismatch": 33.159
+  },
+  "anyformat-full-page": {
+   "decode": 48.262,
+   "compare": 0.611,
+   "compare-diff": 8.407,
+   "encode": 94.501,
+   "vitest-match": 33.557,
+   "vitest-mismatch": 168.205
+  },
+  "anyformat-1thread-component": {
+   "decode": 2.059,
+   "compare": 0.028,
+   "compare-diff": 1.918,
+   "encode": 2.404,
+   "vitest-match": 1.279,
+   "vitest-mismatch": 7.815
+  },
+  "anyformat-1thread-viewport": {
+   "decode": 9.313,
+   "compare": 0.232,
+   "compare-diff": 7.766,
+   "encode": 17.712,
+   "vitest-match": 6.143,
+   "vitest-mismatch": 41.419
+  },
+  "anyformat-1thread-full-page": {
+   "decode": 47.974,
+   "compare": 1.364,
+   "compare-diff": 49.185,
+   "encode": 94.48,
+   "vitest-match": 31.155,
+   "vitest-mismatch": 239.566
+  }
+ },
+ "e2eEncodeMeans": {
+  "B-stock": 23.616,
+  "B-anyformat-none": 14.943,
+  "B-anyformat-fastest": 14.985,
+  "B-anyformat-fast": 15.469,
+  "B-anyformat-balanced": 16.237,
+  "B-anyformat-high": 20.8
+ }
+}

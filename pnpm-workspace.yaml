@@ -1,0 +1,21 @@
+# The root project holds the tools of the checks (pngjs, @blazediff/core,
+# pixelmatch, @swc/anyformat-image). stock/ and anyformat/ are separate pnpm
+# projects with their own lockfiles.
+packages: []
+minimumReleaseAgeExclude:
+  - '@swc/anyformat-image-android-arm-eabi@0.2.0'
+  - '@swc/anyformat-image-android-arm64@0.2.0'
+  - '@swc/anyformat-image-darwin-arm64@0.2.0'
+  - '@swc/anyformat-image-darwin-x64@0.2.0'
+  - '@swc/anyformat-image-freebsd-x64@0.2.0'
+  - '@swc/anyformat-image-linux-arm-gnueabihf@0.2.0'
+  - '@swc/anyformat-image-linux-arm64-gnu@0.2.0'
+  - '@swc/anyformat-image-linux-arm64-musl@0.2.0'
+  - '@swc/anyformat-image-linux-x64-gnu@0.2.0'
+  - '@swc/anyformat-image-linux-x64-musl@0.2.0'
+  - '@swc/anyformat-image-wasm32-wasi@0.2.0'
+  - '@swc/anyformat-image-win32-arm64-msvc@0.2.0'
+  - '@swc/anyformat-image-win32-ia32-msvc@0.2.0'
+  - '@swc/anyformat-image-win32-x64-msvc@0.2.0'
+  - '@swc/anyformat-image@0.2.0'
+  - '@swc/anyformat-utils@0.2.0'

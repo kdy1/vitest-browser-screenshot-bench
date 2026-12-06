@@ -1,0 +1,74 @@
+{
+ "reference": "@blazediff/core 1.10.0 (the comparator of @vitest/browser 5.1.2)",
+ "options": {
+  "threshold": 0.1,
+  "includeAA": false,
+  "alpha": 0.1,
+  "aaColor": [
+   255,
+   255,
+   0
+  ],
+  "diffColor": [
+   255,
+   0,
+   0
+  ],
+  "diffMask": false
+ },
+ "pairs": 106,
+ "realPairs": 66,
+ "syntheticPairs": 40,
+ "differentPixels": 5944804,
+ "implementations": [
+  {
+   "name": "anyformat 0.2.0 pixelmatch7",
+   "pairs": 106,
+   "sameCount": 106,
+   "sameDiffImage": 106,
+   "firstDifference": null
+  },
+  {
+   "name": "pixelmatch 7.2.0",
+   "pairs": 106,
+   "sameCount": 106,
+   "sameDiffImage": 106,
+   "firstDifference": null
+  },
+  {
+   "name": "@blazediff/core 2.0.3 (metric yiq)",
+   "pairs": 106,
+   "sameCount": 106,
+   "sameDiffImage": 106,
+   "firstDifference": null
+  },
+  {
+   "name": "anyformat 0.2.0 pixelmatch6",
+   "pairs": 106,
+   "sameCount": 66,
+   "sameDiffImage": 66,
+   "firstDifference": "synthetic-1: count 1176 vs 1073, other diff image"
+  },
+  {
+   "name": "pixelmatch 6.0.0",
+   "pairs": 106,
+   "sameCount": 66,
+   "sameDiffImage": 66,
+   "firstDifference": "synthetic-1: count 1176 vs 1073, other diff image"
+  },
+  {
+   "name": "anyformat 0.2.0 pixelmatch8",
+   "pairs": 106,
+   "sameCount": 7,
+   "sameDiffImage": 6,
+   "firstDifference": "component-00-chromium-linux.png: count 7817 vs 7775, other diff image"
+  },
+  {
+   "name": "pixelmatch 8.0.0",
+   "pairs": 106,
+   "sameCount": 7,
+   "sameDiffImage": 6,
+   "firstDifference": "component-00-chromium-linux.png: count 7817 vs 7775, other diff image"
+  }
+ ]
+}
